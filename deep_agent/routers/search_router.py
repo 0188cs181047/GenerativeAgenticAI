@@ -1,10 +1,10 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, status
 from models.search_model import SearchRequest
 from services import search_service
 
 router = APIRouter(prefix="/search", tags=["Search"])
 
-@router.post("/")
+@router.post("/", status_code=status.HTTP_200_OK)
 def search(request: SearchRequest):
     try:
         results = search_service.internet_search(
